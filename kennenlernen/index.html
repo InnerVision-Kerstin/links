@@ -44,25 +44,52 @@ html{scroll-behavior:smooth}
 <div class="photo" id="photo"><img src="kerstin-portrait.jpg" alt="Kerstin Püringer lächelt in die Kamera" style="object-position:50% 30%"></div>
 <h1>Hallo, ich bin Kerstin.</h1>
 <p class="brand">Mentaltrainerin · InnerVision</p>
-<p class="claim">Schön, dass du da bist. Hier erzähl ich dir, wer ich bin, was ich mache und wofür mein Herz brennt.</p>
+<p class="claim">Schön, dass du da bist. Hier erzähl ich dir, wer ich bin, was ich mache und wofür mein Herz brennt. Tipp einfach auf die Themen, die dich interessieren.</p>
 <a class="gift" href="#geschenk">Ganz unten wartet ein kleines Geschenk auf dich. Tipp hier, wenn du gleich hin willst.</a>
 </header>
 
+<details class="acc" style="--c:var(--salbei)" open><summary><i></i>Für wen bin ich da?</summary>
+<div class="card">
+<ul class="who">
+<li>Für dich, wenn du nur noch funktionierst und spürst, dass das nicht mehr dein Weg ist.</li>
+<li>Für dich, wenn dir das Nein so schwer fällt und du dich ständig verbiegst.</li>
+<li>Für dich, wenn dein Körper Signale sendet, du keine klare Diagnose bekommst und nichts so richtig hilft. Dann schauen wir gemeinsam energetisch, was dahinter steckt und wo du dein Leben nicht lebst. Natürlich begleitend zu deinem Arzt.</li>
+<li>Für dich, wenn du Wut in dir trägst. Wut darf sein und kann dich antreiben. Und irgendwann darfst du sie loslassen, statt darin gefangen zu bleiben.</li>
+<li>Für dich, wenn du lernen willst, wie du deine Frequenz hochhältst und leichter durchs Leben gehst.</li>
+<li>Für dich, wenn du deine Talente und Werte entdecken willst.</li>
+<li>Für Mütter und Väter, die ihr Kind verstehen wollen, statt es passend zu machen.</li>
+</ul>
+</div>
+</details>
+
 <style>
-h2{font-size:23px;line-height:1.2;margin:36px 4px 14px;display:flex;align-items:center;gap:10px}
+h2{font-size:23px;line-height:1.2;margin:30px 4px 14px;display:flex;align-items:center;gap:10px}
 h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
 .card p:last-child{margin-bottom:0}
+.acc{margin-top:12px}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);font:600 19px/1.25 "Playfair Display",Georgia,serif}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.acc>summary::after{content:"+";margin-left:auto;font:400 26px/1 Lato,sans-serif;color:var(--soft);transition:transform .2s}
+.acc[open]>summary::after{transform:rotate(45deg)}
+.acc[open]>summary{border-color:var(--c)}
+.acc>summary+*{margin-top:10px}
+.acc>*:not(summary){margin-top:10px}
+.who{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.who li{position:relative;padding-left:22px;font-size:16px}
+.who li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--salbei)}
 .big{font:italic 400 21px/1.4 "Playfair Display",serif;margin:0 0 12px}
 .pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:6px 0 16px}
 </style>
-<h2 style="--c:var(--salbei)"><i></i>Was ich mache</h2>
+<details class="acc" style="--c:var(--salbei)"><summary><i></i>Was ich mache</summary>
 <div class="card">
 <p>Ich begleite Menschen, die nur noch funktionieren. Die spüren, dass das nicht mehr ihr Weg ist, und nicht wissen, wie es anders gehen soll.</p>
 <p>Dafür arbeite ich mit Mentaltraining, Human Design und 5D Flash. Online per Zoom, ehrlich und auf Augenhöhe.</p>
 <p class="big">Das Geilste für mich ist, wenn ich am Ende eines Calls dieses Funkeln in den Augen sehe.</p>
 <p>Weil sie wieder Visionen haben. Weil sie wieder Ideen haben, wie etwas sein kann und sein darf. Weil sie plötzlich Möglichkeiten sehen, die sie vorher nicht mehr gesehen haben.</p>
 </div>
+</details>
 
 <style>
 .chain{list-style:none;margin:0;padding:0}
@@ -74,7 +101,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .chain b{display:block;font-family:"Playfair Display",serif;font-weight:600;font-size:18px;line-height:1.3}
 .chain p{margin:2px 0 0;color:var(--soft);font-size:16px}
 </style>
-<h2 style="--c:var(--rosa)"><i></i>Mein Weg mit vielen Umwegen</h2>
+<details class="acc" style="--c:var(--rosa)"><summary><i></i>Mein Weg mit vielen Umwegen</summary>
 <div class="card">
 <ol class="chain">
 <li style="--c:var(--rosa)"><b>Ein Talent, das jemand anderer in mir gesehen hat</b><p>Ich hab Friseurin gelernt. In der Berufsschule hatten wir Maskenbilden bei einer Lehrerin, die selbst an der Oper gearbeitet hat. Ich hab mich jedes Mal wahnsinnig auf diese Stunde gefreut. Sie hat mir angeboten, an der Oper die Ausbildung zur Maskenbildnerin zu machen. Sie hat ein Potenzial in mir gesehen, das ich selbst nicht gesehen hab und sonst auch keiner. Leider hab ich es dann nicht gemacht.</p></li>
@@ -85,8 +112,9 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 <li style="--c:var(--rosa)"><b>Heute</b><p>Heute begleite ich andere, damit sie nicht so viele Umwege machen müssen wie ich.</p></li>
 </ol>
 </div>
+</details>
 
-<h2 style="--c:var(--sonne)"><i></i>Mein Leben heute</h2>
+<details class="acc" style="--c:var(--sonne)"><summary><i></i>Mein Leben heute</summary>
 <div class="card">
 <p>Ich bin bald 50, hab zwei erwachsene Kinder mit 20 und bald 24 und zwei Katzen. Und ich lebe heute ein ganz anderes Leben.</p>
 <p class="big">Früher war Funktionieren das Wichtigste. Heute frag ich mich, wie geht es mir und wie geht es meinem Körper.</p>
@@ -102,6 +130,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 <p class="big">Heute lache ich wieder aus vollem Herzen. Das ist für mich der Hauptgewinn.</p>
 <p>Weil ich einfach ein Mensch bin, der wahnsinnig gern lacht. Und heute ist es kein falsches Lachen mehr, sondern ein echtes.</p>
 </div>
+</details>
 
 <style>
 .gates{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:4px 0 16px}
@@ -112,7 +141,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .angst ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px}
 .angst li{background:rgba(255,255,255,.18);border-radius:12px;padding:9px 14px;font-size:16px}
 </style>
-<h2 style="--c:var(--blau)"><i></i>Meine Ängste gehen mit</h2>
+<details class="acc" style="--c:var(--blau)"><summary><i></i>Meine Ängste gehen mit</summary>
 <div class="angst">
 <div class="gates" aria-hidden="true">
 <svg width="44" height="54" viewBox="0 0 44 54"><path d="M4 54V22a18 18 0 0 1 36 0v32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>
@@ -129,6 +158,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 <p class="big">Die Ängste wachsen mit deinem Tun. Jedes Mal geht ein neues Tor auf, und ich geh durch.</p>
 <p>Schritt für Schritt. Die Angst darf mitfahren, aber sie sitzt nicht mehr am Steuer. Das ist mein Weg und mein Tun. Und ich lieb's.</p>
 </div>
+</details>
 
 <style>
 .vision{background:var(--salbei);color:#24301f;border-radius:18px;padding:20px}
@@ -138,7 +168,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .nein{margin-top:14px}
 .nein b{font-family:"Playfair Display",serif;font-size:18px;display:block;margin-bottom:6px}
 </style>
-<h2 style="--c:var(--salbei)"><i></i>Meine Vision</h2>
+<details class="acc" style="--c:var(--salbei)"><summary><i></i>Meine Vision</summary>
 <div class="vision">
 <p class="big">Jeder Mensch auf dieser Erde hat es verdient, sein Leben glücklich zu leben.</p>
 <p>Das geht, wenn du dein Potenzial kennst und lebst.</p>
@@ -153,6 +183,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 <b>Und dazu gehört, Nein sagen zu lernen.</b>
 <p>Aber zuerst darfst du verstehen, warum dir das Nein so schwer fällt. Genau das erarbeiten wir gemeinsam in meiner Begleitung.</p>
 </div>
+</details>
 
 <style>
 .links{display:grid;gap:10px}
@@ -164,6 +195,15 @@ a.l:hover,a.l:focus-visible{transform:translateY(-2px);border-color:var(--c)}
 .p{font-size:14px;font-weight:700;white-space:nowrap;color:var(--soft)}
 .note{font-size:15px;color:var(--soft);margin:0 4px 12px}
 </style>
+<details class="acc" style="--c:var(--rosa)"><summary><i></i>Starke Eltern für starke Kinder</summary>
+<div class="card">
+<p>Ich spreche auch heiße Eisen an, wie Schule, Gesellschaft und Werte, weil vieles in der Schule mit dem Vergleichen beginnt.</p>
+<p>Ich hab mir selbst lange einreden lassen, dass meine Kinder Schwächen haben, dabei waren sie einfach gut, so wie sie sind.</p>
+<p>Statt Kinder wieder funktionierend zu machen, frage ich heute lieber, was brauchst du, was willst du, was ruft dich?</p>
+<p class="big">Glückliche Eltern, glückliche Kinder, glückliche Welt.</p>
+</div>
+</details>
+
 <h2 id="geschenk" style="--c:var(--sonne)"><i></i>Ein kleines Geschenk für dich um 0 €</h2>
 <div class="links">
 <a class="l" style="--c:var(--sonne)" href="https://innervision.mytentary.com/p/I4fGye" target="_blank" rel="noopener"><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg></span><span class="t"><b>Selbsthilfekoffer</b><span>Kleine Übungen für die Momente, wenn alles zu viel wird</span></span><span class="p">um 0 €</span></a>
