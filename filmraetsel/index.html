@@ -72,8 +72,7 @@ ol li.done{opacity:.6}
 
 <div id="win" role="dialog" aria-modal="true">
 <div>
-<div class="big">BON JOVI<br>KONZERT</div>
-<p style="max-width:520px;margin:0 auto 22px">Wir wünschen dir ein schönes Weihnachtsfest und hoffen, dass du viel Spaß hast, mit uns das Konzert von Bon Jovi zu besuchen.<br><br><b>Am 17. Juni im Happelstadion</b></p>
+<div id="winbody"></div>
 <button id="close">Rätsel anschauen</button>
 </div>
 </div>
@@ -81,22 +80,25 @@ ol li.done{opacity:.6}
 <script>
 {
 const R=[
-["CHRISTBAUM",6,"Was brennt am Ende von Single Bells?","Single Bells"],
-["YODA",1,"Kleiner grüner Jedi Meister, der seine Sätze verdreht","Star Wars"],
-["ANNA",1,"Elsas mutige kleine Schwester","Die Eiskönigin"],
-["JEDI",0,"So heißen die Ritter mit dem Lichtschwert","Star Wars"],
-["OLAF",0,"Schneemann, der warme Umarmungen liebt","Die Eiskönigin"],
-["VAIANA",0,"Sie segelt mit Halbgott Maui übers Meer","Disney"],
-["IRONMAN",0,"Tony Starks Heldenname, in einem Wort","Marvel"],
-["SKYWALKER",1,"Nachname von Luke und Anakin","Star Wars"],
-["JONAS",1,"So heißt Katis Freund, mit dem sie seit acht Jahren zusammen ist","Single Bells"],
-["NAZGUL",0,"Die neun schwarzen Ringgeister, ohne Dach auf dem U","Herr der Ringe"],
-["ZEMO",0,"Der Baron, der in The First Avenger Civil War die Avengers gegeneinander aufhetzt","Marvel"],
-["ESEL",0,"Wer bekommt am Ende von Shrek 2 mit der Drachin Babys, die fliegen können?","Shrek"],
-["FARQUAAD",2,"Der kleine Lord, der unbedingt König werden will und dazu eine Prinzessin heiraten muss, nur sein Name","Shrek"],
-["THOR",0,"Marvel Held mit dem Hammer","Marvel"]
+[10,6,"Was brennt am Ende von Single Bells?","Single Bells"],
+[4,1,"Kleiner grüner Jedi Meister, der seine Sätze verdreht","Star Wars"],
+[4,1,"Elsas mutige kleine Schwester","Die Eiskönigin"],
+[4,0,"So heißen die Ritter mit dem Lichtschwert","Star Wars"],
+[4,0,"Schneemann, der warme Umarmungen liebt","Die Eiskönigin"],
+[6,0,"Sie segelt mit Halbgott Maui übers Meer","Disney"],
+[7,0,"Tony Starks Heldenname, in einem Wort","Marvel"],
+[9,1,"Nachname von Luke und Anakin","Star Wars"],
+[5,1,"So heißt Katis Freund, mit dem sie seit acht Jahren zusammen ist","Single Bells"],
+[6,0,"Die neun schwarzen Ringgeister, ohne Dach auf dem U","Herr der Ringe"],
+[4,0,"Der Baron, der in The First Avenger Civil War die Avengers gegeneinander aufhetzt","Marvel"],
+[4,0,"Wer bekommt am Ende von Shrek 2 mit der Drachin Babys, die fliegen können?","Shrek"],
+[8,2,"Der kleine Lord, der unbedingt König werden will und dazu eine Prinzessin heiraten muss, nur sein Name","Shrek"],
+[4,0,"Marvel Held mit dem Hammer","Marvel"]
 ];
-const S=6,COLS=14,SOL="BONJOVIKONZERT",KEY="filmraetsel-v1";
+const K='Christkindl-2026*Filmabend',B='OEoTS0lUMEstLD5kYWRwd38LS0BNQzsqKiVhRFJLMjolKExITA94dXZ/CGpJTiItIyNMSGNKJCg6NSUoTEhMD3tifXhnBydOQUFANiU9FCk+IjYmSUVORiZifHFhFAZmSyIsOyUwIkZvSFAzNjkkS0JETmhhdX4UBmZLKiwzMzAvJQdKXklRICMmPEYxARISRRQQZktQCQgURQ0IIhsBVC9WCQAJOE4TcH98FmAJPyVRAxBbJSsNMjc7J0hEDQcSUnFcDEIWWTIQAAhcPkcDBTtFBQAXAANTW1ZcXUoLX1dYIQACV1FCBBsQLEhAWwMMN0tQMwVfEkfxikQ1CgQID0IBBxZjDRsHUwcIAa3SAkhBEGVTQy4HDQ4JFhYIATAcUhwdEEsBAQIKSFwcElJLNRpMCRRCEwcBL0ghGRK39EkGBR9ZHhBfX15mHAIeQQYEHUQIBxwTFgYfSRgLAg1wX1wWYCkfBU0bF0UMATAdEQEWGkVVDBZSEVBCDApIeCgBTVBVS04uNgYbSRoZSyEPFBxIXkNGV04vBgJRTgBbUkszVlAU';
+const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(B),(c,i)=>c.charCodeAt(0)^K.charCodeAt(i%K.length))));
+R.forEach((r,i)=>r[0]=D.a[i]);document.getElementById('winbody').innerHTML=D.w;
+const S=6,COLS=14,KEY="filmraetsel-v1";
 const grid=document.getElementById('grid'),clues=document.getElementById('clues'),sol=document.getElementById('sol'),msg=document.getElementById('msg'),win=document.getElementById('win');
 let state={v:R.map(r=>Array(r[0].length).fill(''))},act=0,won=false;
 const cells=[];
@@ -114,7 +116,7 @@ R.forEach((r,ri)=>{
   }
 });
 clues.innerHTML=R.map((r,i)=>`<li data-r="${i}"><b>${i+1}</b>${r[2]}<small>${r[3]} · ${r[0].length} Buchstaben</small></li>`).join('');
-sol.innerHTML=SOL.split('').map((_,i)=>(i===3||i===7?'<i></i>':'')+'<span></span>').join('');
+sol.innerHTML=Array(14).fill(0).map((_,i)=>(i===3||i===7?'<i></i>':'')+'<span></span>').join('');
 const solBoxes=[...sol.querySelectorAll('span')];
 const openBtn=document.getElementById('open');
 
