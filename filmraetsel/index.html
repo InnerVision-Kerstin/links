@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unser Filmrätsel</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14243d;--card:#1d3354;--ink:#f4efe3;--soft:#b9c4d6;--gold:#f2b632;--red:#e5484d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Fredoka,Nunito,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:28px 16px 8px;text-align:center}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.05;margin:0 0 6px}
+header p{margin:0;color:var(--soft)}
+main{max-width:720px;margin:0 auto;padding:0 12px 40px}
+#grid{--c:min(calc((100vw - 40px)/14),40px);display:grid;grid-template-columns:repeat(14,var(--c));gap:2px;justify-content:center;margin:18px auto}
+.cell{width:var(--c);height:var(--c);border:0;border-radius:5px;background:#f4efe3;color:#14243d;font:700 calc(var(--c)*.55)/1 Fredoka,sans-serif;text-align:center;text-transform:uppercase;padding:0;caret-color:transparent}
+.cell:focus{outline:3px solid var(--gold);outline-offset:0}
+.cell.sol{background:var(--gold)}
+.cell.act{box-shadow:inset 0 0 0 2px #5b8def}
+.cell.bad{background:#ffd2d2;color:var(--red)}
+.num{width:var(--c);height:var(--c);display:grid;place-items:center;font-size:calc(var(--c)*.42);color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 18px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--gold);color:#14243d;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+#open{font-size:18px;min-height:52px;padding:0 26px;border-radius:26px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--soft)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#msg{text-align:center;min-height:24px;color:var(--soft);margin:0 0 10px}
+#sol{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin:0 0 26px}
+#sol span{width:min(7vw,32px);height:min(9vw,40px);border-radius:5px;background:var(--card);border:2px solid var(--gold);display:grid;place-items:center;font:700 min(5vw,22px) Fredoka,sans-serif;color:var(--gold)}
+#sol i{width:min(3vw,14px)}
+h2{font-size:22px;margin:0 0 10px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol li{background:var(--card);border-radius:12px;padding:10px 12px 10px 46px;position:relative;cursor:pointer;min-height:44px}
+ol li b{position:absolute;left:12px;top:10px;color:var(--gold);font-family:Fredoka,sans-serif}
+ol li small{display:block;color:var(--soft);font-size:13px}
+ol li.act{outline:2px solid #5b8def}
+ol li.done{opacity:.6}
+#win{position:fixed;inset:0;background:rgba(8,14,26,.92);display:none;place-items:center;text-align:center;padding:20px;z-index:9}
+#win.on{display:grid}
+#win .big{font-size:clamp(38px,11vw,76px);line-height:1.05;color:var(--gold);margin:0 0 12px;animation:pop .7s ease-out}
+#win p{font-size:18px}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.flake{position:fixed;top:-20px;width:9px;height:9px;border-radius:2px;animation:fall linear forwards;z-index:10;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Unser Filmrätsel</h1>
+<p>Tipp auf eine Frage und schreib los. Die goldenen Felder verraten das Lösungswort.</p>
+</header>
+<main>
+<div id="grid"></div>
+<div class="bar">
+<button id="check">Prüfen</button>
+<button id="hint" class="ghost">Tipp</button>
+<button id="reset" class="ghost">Neu starten</button>
+</div>
+<p id="msg"></p>
+<h2 style="text-align:center">Lösungswort</h2>
+<div id="sol"></div>
+<div class="bar"><button id="open" disabled>Erst wenn alles richtig ist</button></div>
+<h2>Fragen</h2>
+<ol id="clues"></ol>
+</main>
+
+<div id="win" role="dialog" aria-modal="true">
+<div>
+<div class="big">BON JOVI<br>KONZERT</div>
+<p style="max-width:520px;margin:0 auto 22px">Wir wünschen dir ein schönes Weihnachtsfest und hoffen, dass du viel Spaß hast, mit uns das Konzert von Bon Jovi zu besuchen.<br><br><b>Am 17. Juni im Happelstadion</b></p>
+<button id="close">Rätsel anschauen</button>
+</div>
+</div>
+
+<script>
+{
+const R=[
+["CHRISTBAUM",6,"Was brennt am Ende von Single Bells?","Single Bells"],
+["YODA",1,"Kleiner grüner Jedi Meister, der seine Sätze verdreht","Star Wars"],
+["ANNA",1,"Elsas mutige kleine Schwester","Die Eiskönigin"],
+["JEDI",0,"So heißen die Ritter mit dem Lichtschwert","Star Wars"],
+["OLAF",0,"Schneemann, der warme Umarmungen liebt","Die Eiskönigin"],
+["VAIANA",0,"Sie segelt mit Halbgott Maui übers Meer","Disney"],
+["IRONMAN",0,"Tony Starks Heldenname, in einem Wort","Marvel"],
+["SKYWALKER",1,"Nachname von Luke und Anakin","Star Wars"],
+["JONAS",1,"So heißt Katis Freund, mit dem sie seit acht Jahren zusammen ist","Single Bells"],
+["NAZGUL",0,"Die neun schwarzen Ringgeister, ohne Dach auf dem U","Herr der Ringe"],
+["ZEMO",0,"Der Baron, der in The First Avenger Civil War die Avengers gegeneinander aufhetzt","Marvel"],
+["ESEL",0,"Wer bekommt am Ende von Shrek 2 mit der Drachin Babys, die fliegen können?","Shrek"],
+["FARQUAAD",2,"Der kleine Lord, der unbedingt König werden will und dazu eine Prinzessin heiraten muss, nur sein Name","Shrek"],
+["THOR",0,"Marvel Held mit dem Hammer","Marvel"]
+];
+const S=6,COLS=14,SOL="BONJOVIKONZERT",KEY="filmraetsel-v1";
+const grid=document.getElementById('grid'),clues=document.getElementById('clues'),sol=document.getElementById('sol'),msg=document.getElementById('msg'),win=document.getElementById('win');
+let state={v:R.map(r=>Array(r[0].length).fill(''))},act=0,won=false;
+const cells=[];
+
+R.forEach((r,ri)=>{
+  const start=S-r[1];cells[ri]=[];
+  for(let c=0;c<COLS;c++){
+    if(c===start-1){const n=document.createElement('div');n.className='num';n.textContent=ri+1;grid.appendChild(n);continue}
+    const k=c-start;
+    if(k<0||k>=r[0].length){grid.appendChild(document.createElement('div'));continue}
+    const e=document.createElement('input');
+    e.className='cell'+(k===r[1]?' sol':'');e.maxLength=1;e.autocomplete='off';e.setAttribute('autocapitalize','characters');e.setAttribute('aria-label','Frage '+(ri+1)+' Buchstabe '+(k+1));
+    e.dataset.r=ri;e.dataset.k=k;
+    grid.appendChild(e);cells[ri][k]=e;
+  }
+});
+clues.innerHTML=R.map((r,i)=>`<li data-r="${i}"><b>${i+1}</b>${r[2]}<small>${r[3]} · ${r[0].length} Buchstaben</small></li>`).join('');
+sol.innerHTML=SOL.split('').map((_,i)=>(i===3||i===7?'<i></i>':'')+'<span></span>').join('');
+const solBoxes=[...sol.querySelectorAll('span')];
+const openBtn=document.getElementById('open');
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function draw(){
+  R.forEach((r,ri)=>r[0].split('').forEach((_,k)=>{const e=cells[ri][k];e.value=state.v[ri][k];e.classList.toggle('act',ri===act)}));
+  [...clues.children].forEach((li,i)=>{li.classList.toggle('act',i===act);li.classList.toggle('done',state.v[i].join('')===R[i][0])});
+  R.forEach((r,ri)=>solBoxes[ri].textContent=state.v[ri][r[1]]);
+  const ok=R.every((r,ri)=>state.v[ri].join('')===r[0]);
+  if(ok&&!won)msg.textContent='Alles richtig. Jetzt darfst du den Button drücken.';
+  won=ok;openBtn.disabled=!ok;openBtn.textContent=ok?'Überraschung öffnen':'Erst wenn alles richtig ist';
+}
+function setAct(ri,focus){act=ri;draw();if(focus){const v=state.v[ri];const k=v.findIndex(x=>!x);cells[ri][k<0?0:k].focus()}}
+
+grid.addEventListener('focusin',e=>{if(e.target.dataset.r){act=+e.target.dataset.r;draw()}});
+grid.addEventListener('input',e=>{
+  const t=e.target;if(!t.dataset.r)return;
+  const ri=+t.dataset.r,k=+t.dataset.k;
+  const ch=(t.value.slice(-1)||'').toUpperCase().replace(/[ÄÖÜ]/g,m=>({Ä:'A',Ö:'O',Ü:'U'})[m]).replace(/[^A-Z]/g,'');
+  state.v[ri][k]=ch;t.classList.remove('bad');save();draw();
+  if(ch&&cells[ri][k+1])cells[ri][k+1].focus();
+});
+grid.addEventListener('keydown',e=>{
+  const t=e.target;if(!t.dataset.r)return;
+  const ri=+t.dataset.r,k=+t.dataset.k;
+  if(e.key==='Backspace'&&!t.value&&cells[ri][k-1]){e.preventDefault();state.v[ri][k-1]='';save();draw();cells[ri][k-1].focus()}
+  else if(e.key==='ArrowRight'&&cells[ri][k+1])cells[ri][k+1].focus();
+  else if(e.key==='ArrowLeft'&&cells[ri][k-1])cells[ri][k-1].focus();
+  else if(e.key==='ArrowDown'&&ri<R.length-1)setAct(ri+1,true);
+  else if(e.key==='ArrowUp'&&ri>0)setAct(ri-1,true);
+});
+clues.addEventListener('click',e=>{const li=e.target.closest('li');if(li){setAct(+li.dataset.r,true);cells[act][0].scrollIntoView({block:'center',behavior:'smooth'})}});
+
+document.getElementById('check').onclick=()=>{
+  let wrong=0,empty=0;
+  R.forEach((r,ri)=>r[0].split('').forEach((ch,k)=>{const v=state.v[ri][k];const bad=v&&v!==ch;cells[ri][k].classList.toggle('bad',!!bad);if(bad)wrong++;if(!v)empty++}));
+  msg.textContent=wrong?`${wrong} Buchstaben stimmen noch nicht, die sind jetzt rot.`:empty?`Bis jetzt alles richtig. Noch ${empty} Felder frei.`:'Alles richtig.';
+};
+document.getElementById('hint').onclick=()=>{
+  const r=R[act][0],v=state.v[act];let k=v.findIndex((x,i)=>x!==r[i]);
+  if(k<0){msg.textContent='Diese Zeile ist schon fertig.';return}
+  v[k]=r[k];cells[act][k].classList.remove('bad');save();draw();msg.textContent=`Tipp für Frage ${act+1} eingesetzt.`;
+};
+document.getElementById('reset').onclick=()=>{
+  if(!msg.dataset.ask){msg.dataset.ask=1;msg.textContent='Nochmal tippen, dann wird alles gelöscht.';setTimeout(()=>delete msg.dataset.ask,4000);return}
+  delete msg.dataset.ask;state.v=R.map(r=>Array(r[0].length).fill(''));won=false;cells.flat().forEach(c=>c.classList.remove('bad'));save();msg.textContent='';setAct(0,false);
+};
+document.getElementById('close').onclick=()=>win.classList.remove('on');
+openBtn.onclick=()=>{if(won)celebrate()};
+
+function celebrate(){
+  win.classList.add('on');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cols=['#f2b632','#e5484d','#5fd08a','#f4efe3','#5b8def'];
+  for(let i=0;i<90;i++){const f=document.createElement('div');f.className='flake';f.style.left=Math.random()*100+'vw';f.style.background=cols[i%5];f.style.animationDuration=(2.5+Math.random()*2.5)+'s';f.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),7000)}
+}
+
+let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(d&&d.v&&d.v.length===R.length&&d.v.every((x,i)=>Array.isArray(x)&&x.length===R[i][0].length))state=d;
+won=R.every((r,ri)=>state.v[ri].join('')===r[0]);draw();
+}
+</script>
+</body>
+</html>
